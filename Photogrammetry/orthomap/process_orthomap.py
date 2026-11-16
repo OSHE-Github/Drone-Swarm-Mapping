@@ -40,7 +40,7 @@ def run_pipeline():
     options = {
         # "fast-orthophoto": True,        # Skips dense 3D meshing
         "orthophoto-resolution": 2.0,   # Resolution in cm/pixel
-        "feature-quality": "medium",
+        "feature-quality": "high",
         "min-num-features": 4000,
     }
 
