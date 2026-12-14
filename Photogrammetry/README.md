@@ -4,11 +4,33 @@ An automated photogrammetry pipeline that extracts frame keyframes from input dr
 
 ---
 
-## Prerequisites
+## Supported Environments & System Requirements
 
-### 1. System Requirements
-- **CPU Virtualization**: Enabled in BIOS/UEFI (VT-x for Intel or AMD-V for AMD).
-- **Python**: Version 3.8 or higher.
+### 1. Supported Operating Systems
+- **Windows 10 / 11 (64-bit)**: Supported via PowerShell and **WSL 2** (required as the virtualization backend for Docker Desktop).
+- **macOS (Intel & Apple Silicon)**: Supported via Terminal and Docker Desktop for Mac *(on Apple Silicon, `opendronemap/nodeodm` runs via x86_64 emulation)*.
+- **Linux (64-bit, e.g., Ubuntu / Debian)**: Natively supported via `bash`/`zsh` and Docker Engine. Requires an active X11 or Wayland desktop session to display visualization windows.
+
+### 2. Hardware Requirements
+- **Processor (CPU)**: 64-bit multi-core CPU with hardware virtualization enabled in BIOS/UEFI (**Intel VT-x** or **AMD-V**) to run the NodeODM Docker container.
+- **Memory (RAM)**: Minimum **8 GB RAM** (**16 GB+ recommended** for high-feature photogrammetry workloads such as `min-num-features: 8000` and dense 3D point cloud reconstruction).
+- **Graphics (GPU)**: **OpenGL 3.3+** compatible integrated or dedicated GPU with up-to-date graphics drivers for interactive 3D point cloud rendering in Open3D.
+- **Storage**: Sufficient free disk space for extracted JPEG keyframes (`./image_frames/`), the NodeODM Docker image, and downloaded `.laz`/`.ply`/`.tif` mapping outputs.
+
+### 3. Browsers & Display Environments
+- **No Web Browser Required**: All processing and visualization run locally through native desktop GUI windows—**Open3D** (3D point cloud viewer) and **Matplotlib** (2D orthomosaic viewer). Headless servers or SSH sessions without display forwarding cannot open the interactive visualization windows.
+- **Optional Browser Access**: While the NodeODM container is running, you can optionally open `http://localhost:3000` in any modern web browser (**Chrome**, **Firefox**, **Edge**, or **Safari**) to inspect task progress via the NodeODM web interface.
+
+### 4. Runtime Environments & Software Dependencies
+- **Python Runtime**: Python **3.8 or higher** (isolated in a `.venv` virtual environment).
+- **Container Runtime**: **Docker Desktop** (Windows/macOS) or **Docker Engine** (Linux) running the `opendronemap/nodeodm` container on `localhost:3000`.
+- **Core Python Packages**:
+  - `pyodm`: Client library for submitting tasks and downloading assets from NodeODM.
+  - `opencv-python` (`cv2`): Video decoding (`.mp4`, `.mov`, `.avi`, `.mkv`) and keyframe extraction.
+  - `open3d`, `laspy[lazrs]`, & `numpy`: Point cloud loading (`.laz`, `.las`, `.ply`), coordinate recentering, and interactive 3D visualization.
+  - `rasterio` & `matplotlib` (with automatic `Pillow` fallback): GeoTIFF (`.tif`/`.tiff`) orthomosaic loading and 2D map visualization.
+
+---
 
 ### 2. Windows Subsystem for Linux (WSL 2) & Docker Desktop (Windows Users)
 If running on Windows, WSL 2 is required as the backend engine for Docker Desktop.
