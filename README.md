@@ -1,4 +1,4 @@
-# Drone-Swarm-Mapping
+# Drone-Swarm-Mapping (Prototype)
 
 | ![OSHE Centauri Drone Prototype — View 1](docs/DroneImage1.JPG) | ![OSHE Centauri Drone Prototype — View 2](docs/DroneImage2.JPG) |
 | :---: | :---: |
