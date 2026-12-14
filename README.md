@@ -51,18 +51,18 @@ Our engineering process followed a phased, open-source development methodologyâ€
 Drone BOM
 | Part |	Order Size |	Req. Count |	Cost | Unit Cost | Optimal Cost |
 | --- | --- | --- | --- | --- | --- |
-| Brushless Motors | 4 |	4	| $36.99 | $9.25	| $36.99 |
-| Propellers (2 CW, 2 CWW) |	8 |	4 |	$18.99 |	$2.37 |	$9.50 |
-| Electronic Speed Controllers |	4 |	4 |	$37.99 |	$9.50 |	$37.99 |
-| MPU-6050 IMU |	3 |	1 |	$11.79 |	$3.93 |	$3.93 |
-| HC-12 |	1 |	1* |	$9.49 | <- | <- |
-| TI.10.0111 433 MHz Antenna |	1 |	1 |	$7.19 | <- | <- |
-| U.FL to SMA Coaxial Cable | 1 | 1 | $7.99| <- | <- |
-| XT60 Connector | 1 | 1 | $7.99| <- | <- |
-| 4S LiPo Battery | 1 | 1 | ? | <- | <- |
-| LM2596 Buck Converter	| 1 |	1	| $12.99 |	$1.30 |	$1.30 |
-| Raspberry Pi Pico	| 2	| 1*	| $13.13	| $6.57	| $6.57* |
-| AKK BA3 | 1 | 1 |	$26.99 | <- | <- |
+| [Brushless Motors](https://amzn.to/44lyILf) | 4 |	4	| $36.99 | $9.25	| $36.99 |
+| [Propellers (2 CW, 2 CWW)](https://amzn.to/3QQwuAt) |	8 |	4 |	$18.99 |	$2.37 |	$9.50 |
+| [Electronic Speed Controllers](https://amzn.to/3SMnnBr) |	4 |	4 |	$37.99 |	$9.50 |	$37.99 |
+| [MPU-6050 IMU](https://amzn.to/4yh76Ev) |	3 |	1 |	$11.79 |	$3.93 |	$3.93 |
+| [HC-12](https://amzn.to/4eWx48V) |	1 |	1* |	$9.49 | <- | <- |
+| [TI.10.0111 433 MHz Antenna](https://www.digikey.com/en/products/detail/taoglas-limited/TI-10-0111/3131969) |	1 |	1 |	$7.19 | <- | <- |
+| [U.FL to SMA Coaxial Cable](https://amzn.to/4f92Hee)** | 1 | 1 | $7.99| <- | <- |
+| [XT60 Connector](https://amzn.to/4vwD25n) | 1 | 1 | $7.99| <- | <- |
+| [4S LiPo Battery](https://amzn.to/3RwAqq7) | 1 | 1 | OOS | <- | <- |
+| [LM2596 Buck Converter](https://amzn.to/4vp6zh8)	| 1 |	1	| $12.99 |	$1.30 |	$1.30 |
+| [Raspberry Pi Pico](https://amzn.to/4vZ5DkH)	| 2	| 1*	| $13.13	| $6.57	| $6.57* |
+| [AKK BA3](https://amzn.to/4yjdSJW) | 1 | 1 |	$26.99 | <- | <- |
 | Resistors | | | | | |
 | Capacitors | | | | | |
 | Ferrite Beads | | | | | |
@@ -70,13 +70,15 @@ Drone BOM
 
 *Shared components with the drone and transceiver platform
 
+**Temporarily substituted with a TI.10.0112
+
 Transceiver BOM
 | Part |	Order Size |	Req. Count |	Cost | Unit Cost | Optimal Cost |
 | --- | --- | --- | --- | --- | --- |
-| Raspberry Pi Pico	| 2	| 1*	| $13.13	| $6.57	| $6.57* |
-| HC-12 |	1 |	1* |	$9.49 | <- | <- |
-| FLEXI-SMA-433 |	1 |	1 |	$5.34 | <- | <- |
-| CP2102 | 2 | 1 | $9.99 | $5.00 | $5.00 |
+| [Raspberry Pi Pico](https://amzn.to/4vZ5DkH)	| 2	| 1*	| $13.13	| $6.57	| $6.57* |
+| [HC-12](https://amzn.to/4eWx48V) |	1 |	1* |	$9.49 | <- | <- |
+| [FLEXI-SMA-433](https://www.digikey.com/short/qjz8575r) |	1 |	1 |	$5.34 | <- | <- |
+| [CP2102](https://amzn.to/4wDVgTh) | 2 | 1 | $9.99 | $5.00 | $5.00 |
 | Wires & Solder | | | | | |
 
 ### Cost Summary
