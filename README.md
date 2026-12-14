@@ -48,29 +48,36 @@ Our engineering process followed a phased, open-source development methodology�
 
 ## Bill of Materials (BOM)
 
-**Platform:** Centauri Open-Source Quadcopter (Configuration D — Extended Antenna Mast)  
-**Scope:** Onboard airframe electronics, propulsion, power conditioning, and FPV payload (USD)
+Drone BOM
+| Part |	Order Size |	Req. Count |	Cost | Unit Cost | Optimal Cost |
+| --- | --- | --- | --- | --- | --- |
+| Brushless Motors | 4 |	4	| $36.99 | $9.25	| $36.99 |
+| Propellers (2 CW, 2 CWW) |	8 |	4 |	$18.99 |	$2.37 |	$9.50 |
+| Electronic Speed Controllers |	4 |	4 |	$37.99 |	$9.50 |	$37.99 |
+| MPU-6050 IMU |	3 |	1 |	$11.79 |	$3.93 |	$3.93 |
+| HC-12 |	1 |	1* |	$9.49 | <- | <- |
+| TI.10.0111 433 MHz Antenna |	1 |	1 |	$7.19 | <- | <- |
+| U.FL to SMA Coaxial Cable | 1 | 1 | $7.99| <- | <- |
+| XT60 Connector | 1 | 1 | $7.99| <- | <- |
+| 4S LiPo Battery | 1 | 1 | ? | <- | <- |
+| LM2596 Buck Converter	| 1 |	1	| $12.99 |	$1.30 |	$1.30 |
+| Raspberry Pi Pico	| 2	| 1*	| $13.13	| $6.57	| $6.57* |
+| AKK BA3 | 1 | 1 |	$26.99 | <- | <- |
+| Resistors | | | | | |
+| Capacitors | | | | | |
+| Ferrite Beads | | | | | |
+| Wires & Solder | | | | | |
 
-### Component Schedule
+*Shared components with the drone and transceiver platform
 
-| ID | Component | Part / Model # | Specification / Role | Qty Req. | Order Qty | Pack Cost | Unit Cost | Ext. Cost | Notes |
-| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **AV-01** | Raspberry Pi Pico | RP2040 | Main flight controller MCU (MicroPython) | 1 | 2 | $13.13 | $6.57 | $6.57 | Spare unit covers ground transceiver |
-| **AV-02** | MPU-6050 IMU | MPU-6050 | 6-axis gyro/accelerometer (3.3V, CG mount) | 1 | 3 | $11.79 | $3.93 | $3.93 | 2 spares remaining from 3-pack |
-| **AV-03** | HC-12 Wireless Module | HC-12 (SI4463) | 433 MHz UART telemetry & control radio (5V) | 1 | 1 | $9.49 | $9.49 | $9.49 | 2nd module needed for ground station |
-| **AV-04** | Taoglas 433 MHz Antenna | `TI.10.0111` | 433 MHz mast antenna (Config D) | 1 | 1 | $7.19 | $7.19 | $7.19 | Config D mast mount |
-| **AV-05** | U.FL to SMA Coax Cable | `[TBD]` | 12" RF pigtail (HC-12 U.FL to mast antenna) | 1 | TBD | $7.99 | ≤ $7.99 | $7.99 | Pack qty TBD; billed at full pack cost |
-| **PR-01** | Brushless Motors | `RS2205` (2300 KV) | 2300 KV quadcopter motors (4-pack) | 4 | 4 | $36.99 | $9.25 | $36.99 | Exact 1-build pack |
-| **PR-02** | Propellers (2 CW, 2 CCW) | `[TBD]` | 5" tri-blade propellers | 4 | 8 | $18.99 | $2.37 | $9.50 | 8-pack yields 2 full flight sets |
-| **PR-03** | Electronic Speed Controllers | `[TBD]` | 2S–4S brushless ESCs (4-pack) | 4 | 4 | $37.99 | $9.50 | $37.99 | Exact 1-build pack |
-| **PW-01** | 4S LiPo Battery | `[TBD]` | 4S 3,300 mAh (14.8 V) flight pack | 1 | 1 | TBD | TBD | TBD | Price & vendor SKU TBD |
-| **PW-02** | XT60 Connector | `XT60` | Main battery discharge pigtail / connector | 1 | TBD | $7.99 | ≤ $7.99 | $7.99 | Pack qty TBD; billed at full pack cost |
-| **PW-03** | LM2596 Buck Converter | `LM2596` | Step-down voltage regulator tuned to 5.0V | 1 | 10 | $12.99 | $1.30 | $1.30 | 9 spares remaining from 10-pack |
-| **PW-04** | Decoupling Capacitors | `[TBD]` | 1× **10 µF** + 1× **0.1 µF** on 5V rail | 2 | TBD | TBD | TBD | TBD | Per Centauri power schematic |
-| **PW-05** | Ferrite Beads | `[TBD]` | Inline EMI filter on 5V feed to HC-12 | 1–2 | TBD | TBD | TBD | TBD | Suppresses ESC/buck switching noise |
-| **PS-01** | Voltage-Divider Resistors | `[TBD]` | 1× **100 kΩ** + 1× **22 kΩ** for VBAT ADC sense | 2 | TBD | TBD | TBD | TBD | Scales battery voltage for Pico ADC |
-| **FP-01A** | AKK BA3 AIO *(Option 1)* | `AKK BA3` | 5.8 GHz All-in-One FPV camera + VTX | 1 | 1 | $26.99 | $26.99 | $26.99 | Primary FPV payload option |
-| **FP-01B** | Wolfwhoop WT03 *(Option 2)* | `WT03` | 5.8 GHz All-in-One FPV camera + VTX | 1 | 1 | TBD | TBD | TBD | Alternate FPV payload option |
+Transceiver BOM
+| Part |	Order Size |	Req. Count |	Cost | Unit Cost | Optimal Cost |
+| --- | --- | --- | --- | --- | --- |
+| Raspberry Pi Pico	| 2	| 1*	| $13.13	| $6.57	| $6.57* |
+| HC-12 |	1 |	1* |	$9.49 | <- | <- |
+| FLEXI-SMA-433 |	1 |	1 |	$5.34 | <- | <- |
+| CP2102 | 2 | 1 | $9.99 | $5.00 | $5.00 |
+| Wires & Solder | | | | | |
 
 ### Cost Summary
 
