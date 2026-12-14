@@ -4,26 +4,6 @@ picture of drone goes here
 ## Summary
 **OSHE Drone Swarm Mapping** is a system of drones, mapping software, and communication technology aiming to become a low-cost alternative to commercial drone swarm mapping services. It uses the Centauri drone as a base, allowing users to build affordable, reusable drones specialized for drone swarm mapping that is compliant with FAA regulations. Data is then processed by the PyODM library, constructing an orthomosaic map for applications such as surveying large forests or farms.
 
-## Methodologies
-
-Our architecture follows a phased, open-source engineering approach—validating a single-drone prototype against quantitative hardware, mapping, safety, and regulatory targets before scaling to multi-drone swarm operations.
-
-### 1. Airframe & Endurance Sizing
-* **Platform Selection:** Evaluated candidate platforms against a **<$250** per-unit budget and outdoor survey capability. Rejected the **ESP-Fly** ($59.99; insufficient payload and expansion capacity) and **Crazyflie 2.1+** ($240.00; geared toward indoor micro-development) in favor of the open-source **Centauri** quadcopter ($191.53 upfront / ~$132.75 per-unit build cost), which provides a customizable 3D-printed frame and full FPV payload support.
-* **Power & Flight-Time Validation:** Paired four **RS2205 2300 KV** brushless motors (~10 A nominal cruise draw per motor; 40 A total) with a **4S 3,300 mAh (14.8 V)** LiPo battery. This yields a theoretical endurance of **4.95 minutes** and a safe operational flight time of **4.21 minutes** (at 85% depth of discharge), satisfying our **≥ 4-minute** mission duration target.
-
-### 2. Navigation & Photogrammetry Pipeline
-* **Decoupled VINS and SfM Architecture:** Separated real-time flight navigation from high-resolution map generation. **Visual-Inertial Navigation Systems (VINS)** handle low-latency, short-term sparse localization for reactive pathfinding, while **Structure-from-Motion (SfM)** runs offline on recorded aerial footage to avoid onboard compute bottlenecks.
-* **PyODM Selection & Verification:** Initially benchmarked `pyCOLMAP` for Python workflow simplicity, but transitioned to **PyODM (OpenDroneMap)** after `pyCOLMAP` produced sparse, low-accuracy reconstructions on single-camera aerial video. In bench validation, the PyODM pipeline exceeded project targets, achieving **0.17 pts/pixel** map clarity (vs. **0.01 pts/pixel** spec) and a mapping rate exceeding **10 m²/minute**.
-
-### 3. Failure-Mode Mitigation & Swarm Reliability
-* **Inertial & Optical Resilience:** Mitigated IMU bias and thermal drift using physical vibration-damping mounts alongside software calibration. To prevent flyaways over featureless terrain or during camera lens occlusion/motion blur, control logic freezes horizontal velocity and initiates a slow vertical descent.
-* **Link, Power & Collision Safeguards:** Configured an automatic hover-and-slow-descent fail-safe upon Ground Control Station (GCS) signal loss, early landing triggers when high winds cause accelerated battery depletion, and generous spatial separation buffers (with future GPS integration) to prevent inter-drone collisions caused by telemetry latency.
-
-### 4. Regulatory & Environmental Compliance
-* **FAA Part 107 & Remote ID:** Because non-recreational mapping falls under FAA Part 107, each aircraft requires FAA registration (§107.13), Visual Line of Sight (VLOS) operation with a visual observer (§107.31, §107.33), and operational waivers (§107.205) to exceed the one-drone-per-pilot limit (§107.35) during swarm flights. Since the custom Centauri lacks built-in Remote ID (precluding BVLOS approval), flight testing is restricted to VLOS using either an external Remote ID broadcast module or an FAA-Recognized Identification Area (FRIA) such as Foix Field.
-* **Ecological & Data Stewardship:** Designed mission parameters and fail-safes to minimize acoustic disturbance and rotor-downwash impact on canopy wildlife, prevent unrecoverable crashes that could leach LiPo battery contaminants into soil or waterways, and restrict access to high-resolution geospatial outputs that could expose sensitive habitats or private activity.
-
 ## Bill of Materials (BOM)
 
 **Platform:** Centauri Open-Source Quadcopter (Configuration D — Extended Antenna Mast)  
@@ -65,6 +45,26 @@ Our architecture follows a phased, open-source engineering approach—validating
 - **Wiring & Consumables:** 16 AWG silicone wire (battery/ESC power distribution), 22 AWG hookup wire (avionics/signals), 2.54 mm pin headers, double-sided foam tape (IMU vibration isolation), and zip ties.
 - **FPV Power Lead:** JST-PH 2.0 pigtail to power the 5.8 GHz AIO camera/VTX from the regulated 5V rail.
 - **Ground Control Transceiver:** 1× Raspberry Pi Pico (covered by the 2-pack in `AV-01`), 1× additional HC-12 433 MHz module, 1× CP2102 USB-to-UART adapter, and a PC with an Xbox controller.
+
+## Methodologies
+
+Our architecture follows a phased, open-source engineering approach—validating a single-drone prototype against quantitative hardware, mapping, safety, and regulatory targets before scaling to multi-drone swarm operations.
+
+### 1. Airframe & Endurance Sizing
+* **Platform Selection:** Evaluated candidate platforms against a **<$250** per-unit budget and outdoor survey capability. Rejected the **ESP-Fly** ($59.99; insufficient payload and expansion capacity) and **Crazyflie 2.1+** ($240.00; geared toward indoor micro-development) in favor of the open-source **Centauri** quadcopter ($191.53 upfront / ~$132.75 per-unit build cost), which provides a customizable 3D-printed frame and full FPV payload support.
+* **Power & Flight-Time Validation:** Paired four **RS2205 2300 KV** brushless motors (~10 A nominal cruise draw per motor; 40 A total) with a **4S 3,300 mAh (14.8 V)** LiPo battery. This yields a theoretical endurance of **4.95 minutes** and a safe operational flight time of **4.21 minutes** (at 85% depth of discharge), satisfying our **≥ 4-minute** mission duration target.
+
+### 2. Navigation & Photogrammetry Pipeline
+* **Decoupled VINS and SfM Architecture:** Separated real-time flight navigation from high-resolution map generation. **Visual-Inertial Navigation Systems (VINS)** handle low-latency, short-term sparse localization for reactive pathfinding, while **Structure-from-Motion (SfM)** runs offline on recorded aerial footage to avoid onboard compute bottlenecks.
+* **PyODM Selection & Verification:** Initially benchmarked `pyCOLMAP` for Python workflow simplicity, but transitioned to **PyODM (OpenDroneMap)** after `pyCOLMAP` produced sparse, low-accuracy reconstructions on single-camera aerial video. In bench validation, the PyODM pipeline exceeded project targets, achieving **0.17 pts/pixel** map clarity (vs. **0.01 pts/pixel** spec) and a mapping rate exceeding **10 m²/minute**.
+
+### 3. Failure-Mode Mitigation & Swarm Reliability
+* **Inertial & Optical Resilience:** Mitigated IMU bias and thermal drift using physical vibration-damping mounts alongside software calibration. To prevent flyaways over featureless terrain or during camera lens occlusion/motion blur, control logic freezes horizontal velocity and initiates a slow vertical descent.
+* **Link, Power & Collision Safeguards:** Configured an automatic hover-and-slow-descent fail-safe upon Ground Control Station (GCS) signal loss, early landing triggers when high winds cause accelerated battery depletion, and generous spatial separation buffers (with future GPS integration) to prevent inter-drone collisions caused by telemetry latency.
+
+### 4. Regulatory & Environmental Compliance
+* **FAA Part 107 & Remote ID:** Because non-recreational mapping falls under FAA Part 107, each aircraft requires FAA registration (§107.13), Visual Line of Sight (VLOS) operation with a visual observer (§107.31, §107.33), and operational waivers (§107.205) to exceed the one-drone-per-pilot limit (§107.35) during swarm flights. Since the custom Centauri lacks built-in Remote ID (precluding BVLOS approval), flight testing is restricted to VLOS using either an external Remote ID broadcast module or an FAA-Recognized Identification Area (FRIA) such as Foix Field.
+* **Ecological & Data Stewardship:** Designed mission parameters and fail-safes to minimize acoustic disturbance and rotor-downwash impact on canopy wildlife, prevent unrecoverable crashes that could leach LiPo battery contaminants into soil or waterways, and restrict access to high-resolution geospatial outputs that could expose sensitive habitats or private activity.
 
 ## Build & Setup Instructions
 
