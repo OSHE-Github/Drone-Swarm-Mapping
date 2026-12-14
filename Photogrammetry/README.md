@@ -1,4 +1,4 @@
-# PyODM Video-to-Map Pipeline (Point Cloud & Orthomosaic)
+# PyODM Video-to-Map Pipeline (Point Cloud & Orthomosaic) Version 0.0.1
 
 An automated photogrammetry pipeline that extracts frame keyframes from input drone or action camera videos, processes them through an OpenDroneMap (**NodeODM**) Docker backend using **PyODM**, and visualizes the resulting 3D point clouds and 2D orthomosaics.
 
