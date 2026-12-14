@@ -45,6 +45,18 @@ picture of drone goes here
 * **FPV Power Lead:** JST-PH 2.0 pigtail to power the 5.8 GHz AIO camera/VTX from the regulated 5V rail.
 * **Ground Control Transceiver:** 1× Raspberry Pi Pico (covered by the 2-pack in `AV-01`), 1× additional HC-12 433 MHz module, 1× CP2102 USB-to-UART adapter, and a PC with an Xbox controller.
 
+## Build & Setup Instructions
+
+Deploying this system requires assembling the physical quadcopter hardware and configuring the ground-station photogrammetry pipeline. Follow the two guides below in order:
+
+### 1. Drone Airframe & Flight Controller Assembly
+* **Reference Guide:** [Centauri Open-Source Quadcopter Repository](https://github.com/TimHanewich/Centauri)
+* **Overview & Purpose:** Our drone hardware is based on the Centauri flight platform (Configuration D). Follow this repository for the 3D-printable airframe STL files, mechanical assembly instructions, Raspberry Pi Pico wiring schematics, MicroPython flight firmware, and PC ground-transceiver setup. Complete this guide first to assemble, wire, and flash the quadcopter so it is flight-ready for aerial video capture.
+
+### 2. Photogrammetry & Video-to-Map Pipeline
+* **Reference Guide:** [PyODM Video-to-Map Pipeline (`photogrammetry/README.md`)](./photogrammetry/README.md)
+* **Overview & Purpose:** Once survey footage is captured from the drone, use this pipeline to turn raw video into 3D point clouds (`.laz`, `.las`, `.ply`) and 2D orthomosaics (`.tif`). Follow this guide to set up Docker (and WSL 2 on Windows), start the local OpenDroneMap (`NodeODM`) processing container, install the Python environment (`pyodm`, `open3d`, `rasterio`), and run the frame-extraction, map-generation, and visualization scripts.
+
 ## Architecture & Diagrams
 
 ### Component & Module Diagram
