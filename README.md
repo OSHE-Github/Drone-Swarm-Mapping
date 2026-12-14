@@ -197,3 +197,4 @@ The prototype hardware and photogrammetry pipeline were evaluated against the pr
 4. Federal Aviation Administration, "UAS Remote Identification," U.S. Department of Transportation. [Online]. Available: https://www.faa.gov/uas/getting_started/remote_id
 5. Federal Aviation Administration, "FAA-Recognized Identification Areas (FRIA) & UAS Data Delivery System Map," ArcGIS Web Application. [Online]. Available: https://faa.maps.arcgis.com/apps/webappviewer/index.html?id=8f274117010f4eb1a50f64c1719be12b
 6. Everglades University, "FAA Drone License: The Part 107 Remote Pilot Certificate Step-by-Step." [Online]. Available: https://www.evergladesuniversity.edu/blog/faa-drone-license-the-part-107-remote-pilot-certificate-step-by-step/
+7. Open Source Hardware Enterprise (OSHE), *Open Source Hardware Enterprise — Michigan Technological University*. [Online]. Available: https://oshe.io
